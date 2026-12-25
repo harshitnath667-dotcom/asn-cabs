@@ -1,0 +1,1805 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ASN Cabs — Desktop Luxury Ride &amp; Tours</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=Space+Grotesk:wght@400;500;700&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "on-surface-variant": "#94a3b8",
+          "on-secondary-container": "#f8fafc",
+          "on-tertiary-fixed-variant": "#f8fafc",
+          "outline-variant": "#1e293b",
+          "on-primary-container": "#0a0a0a",
+          "inverse-on-surface": "#f8fafc",
+          "on-secondary": "#ffffff",
+          tertiary: "#60a5fa",
+          "inverse-surface": "#0b0e14",
+          "error-container": "#4c0519",
+          "inverse-primary": "#ffcc00",
+          "on-tertiary-fixed": "#f8fafc",
+          background: "#000000",
+          "on-tertiary-container": "#f8fafc",
+          "surface-tint": "#f8fafc",
+          "on-error": "#ffffff",
+          "secondary-container": "#4c0519",
+          "surface-container-lowest": "#0a0c10",
+          "secondary-fixed-dim": "#fda4af",
+          "primary-container": "#ffcc00",
+          "surface-container-highest": "#1f2430",
+          "tertiary-container": "#1e3a8a",
+          "on-error-container": "#ffe4e6",
+          "secondary-fixed": "#4c0519",
+          "surface-container": "#080a0f",
+          "surface-container-high": "#161b24",
+          "surface-container-low": "#0f131a",
+          "primary-fixed-dim": "#e6b800",
+          "on-surface": "#f8fafc",
+          "surface-variant": "#111827",
+          "surface-dim": "#000000",
+          surface: "#000000",
+          "on-primary": "#000000",
+          "on-primary-fixed-variant": "#0a0a0a",
+          "primary-fixed": "#ffcc00",
+          "on-secondary-fixed": "#f8fafc",
+          primary: "#f8fafc",
+          error: "#fb7185",
+          "surface-bright": "#0d1017",
+          outline: "#334155",
+          "on-secondary-fixed-variant": "#f8fafc",
+          secondary: "#f43f5e",
+          "tertiary-fixed": "#1e3a8a",
+          "on-tertiary": "#ffffff",
+          "on-background": "#f8fafc",
+          "tertiary-fixed-dim": "#93c5fd",
+          "on-primary-fixed": "#0a0a0a"
+        },
+        borderRadius: { DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem" },
+        spacing: {
+          "space-xl": "2.5rem",
+          margin: "1.25rem",
+          "space-md": "1rem",
+          gutter: "1rem",
+          "space-sm": "0.5rem",
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem"
+        },
+        fontFamily: {
+          "headline-lg": ["Space Grotesk"],
+          "display-lg": ["Space Grotesk"],
+          "body-lg": ["Inter"],
+          "headline-md": ["Space Grotesk"],
+          "label-md": ["Inter"],
+          "display-md": ["Space Grotesk"],
+          "body-sm": ["Inter"],
+          "label-lg": ["Inter"],
+          "body-md": ["Inter"],
+          headline: ["Space Grotesk"],
+          display: ["Space Grotesk"],
+          body: ["Inter"],
+          label: ["Space Grotesk"]
+        },
+        fontSize: {
+          "headline-lg": ["28px", { lineHeight: "32px", letterSpacing: "0.01em", fontWeight: "600" }],
+          "display-lg": ["56px", { lineHeight: "60px", letterSpacing: "0.01em", fontWeight: "700" }],
+          "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+          "headline-md": ["22px", { lineHeight: "26px", letterSpacing: "0.01em", fontWeight: "600" }],
+          "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500" }],
+          "display-md": ["36px", { lineHeight: "40px", letterSpacing: "0.02em", fontWeight: "600" }],
+          "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+          "label-lg": ["14px", { lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "500" }],
+          "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  body {
+    min-height: 100dvh;
+    scroll-behavior: smooth;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes subtleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+  @keyframes suspensionBounce {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-1.2px) rotate(-0.25deg); }
+    50% { transform: translateY(0.4px) rotate(0.15deg); }
+    75% { transform: translateY(-0.8px) rotate(-0.15deg); }
+  }
+  .animate-fade-up { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .animate-float { animation: subtleFloat 3s ease-in-out infinite; }
+  @keyframes roadMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-48px); }
+  }
+  @keyframes lampPass {
+    from { transform: translateX(430px); }
+    to { transform: translateX(-50px); }
+  }
+  @keyframes wheelSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes driftSlow {
+    0%, 100% { transform: translateX(-4px); }
+    50% { transform: translateX(8px); }
+  }
+  @keyframes bobBoat {
+    0%, 100% { transform: translateY(0px) rotate(0.4deg); }
+    50% { transform: translateY(-2px) rotate(-0.8deg); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+  }
+  @keyframes flickerWarm {
+    0%, 100% { opacity: 0.85; }
+    35% { opacity: 0.55; }
+    65% { opacity: 1; }
+  }
+  @keyframes snowFall {
+    0% { transform: translateY(-12px) translateX(0px); opacity: 0; }
+    20% { opacity: 0.85; }
+    80% { opacity: 0.7; }
+    100% { transform: translateY(90px) translateX(-10px); opacity: 0; }
+  }
+  @keyframes waterShimmer {
+    0%, 100% { transform: scaleX(0.92); opacity: 0.35; }
+    50% { transform: scaleX(1.06); opacity: 0.7; }
+  }
+  @keyframes sweepLight {
+    0%, 100% { transform: translateX(-18px) skewX(-12deg); opacity: 0.22; }
+    50% { transform: translateX(28px) skewX(-12deg); opacity: 0.5; }
+  }
+  @keyframes palmSway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(3deg); }
+  }
+  @keyframes speedDash {
+    0% { transform: translateX(24px); opacity: 0; }
+    40% { opacity: 0.7; }
+    100% { transform: translateX(-36px); opacity: 0; }
+  }
+  @keyframes skylineDrift {
+    from { transform: translateX(0); }
+    to { transform: translateX(-200px); }
+  }
+  @keyframes livePulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.6); opacity: 0.35; }
+  }
+  @keyframes bokehFloat {
+    0% { transform: translateX(0px) translateY(0px) scale(0.8); opacity: 0; }
+    30% { opacity: 0.75; }
+    70% { opacity: 0.5; }
+    100% { transform: translateX(-42px) translateY(-10px) scale(1.15); opacity: 0; }
+  }
+  @keyframes fogDrift {
+    0%, 100% { transform: translateX(-10px); opacity: 0.25; }
+    50% { transform: translateX(14px); opacity: 0.48; }
+  }
+  :root { --drive-speed: 1; }
+  .anim-road { animation: roadMove calc(0.95s / var(--drive-speed)) linear infinite; }
+  .anim-lamp { animation: lampPass calc(3.2s / var(--drive-speed)) linear infinite; }
+  .anim-suspension {
+    animation: suspensionBounce calc(1.4s / var(--drive-speed)) ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .anim-wheel {
+    animation: wheelSpin calc(0.65s / var(--drive-speed)) linear infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .anim-skyline { animation: skylineDrift calc(20s / var(--drive-speed)) linear infinite; }
+  .anim-drift { animation: driftSlow 5s ease-in-out infinite; }
+  .anim-bob {
+    animation: bobBoat 3.2s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .anim-twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+  .anim-flicker { animation: flickerWarm 2.1s ease-in-out infinite; }
+  .anim-snow { animation: snowFall 4.2s linear infinite; }
+  .anim-bokeh { animation: bokehFloat calc(3.6s / var(--drive-speed)) ease-out infinite; }
+  .anim-fog { animation: fogDrift 6.5s ease-in-out infinite; }
+  .anim-shimmer {
+    animation: waterShimmer 3s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .anim-sweep {
+    animation: sweepLight 4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: top center;
+  }
+  .anim-palm {
+    animation: palmSway 4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: bottom center;
+  }
+  .anim-speed { animation: speedDash calc(1.1s / var(--drive-speed)) ease-out infinite; }
+  .anim-live-ring {
+    animation: livePulse 1.6s ease-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes airflowRibbon {
+    0% { stroke-dashoffset: 180; opacity: 0; }
+    25% { opacity: 0.7; }
+    75% { opacity: 0.55; }
+    100% { stroke-dashoffset: -180; opacity: 0; }
+  }
+  .anim-airflow {
+    stroke-dasharray: 48 132;
+    animation: airflowRibbon calc(2.2s / var(--drive-speed)) cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  @keyframes headlightPulse {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 1; }
+  }
+  .anim-beam { animation: headlightPulse 2.8s ease-in-out infinite; }
+  @keyframes sheenSweep {
+    0% { transform: translateX(-140%) skewX(-20deg); }
+    35%, 100% { transform: translateX(240%) skewX(-20deg); }
+  }
+  .btn-sheen { position: relative; overflow: hidden; }
+  .btn-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent);
+    animation: sheenSweep 4.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .cinematic-vignette {
+    box-shadow: inset 0 18px 28px -12px rgba(0,0,0,0.85), inset 0 -22px 32px -12px rgba(0,0,0,0.9);
+  }
+  #hero-stage, .tilt-card {
+    transform-style: preserve-3d;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+    will-change: transform;
+  }
+  .tilt-card { position: relative; }
+  .card-spotlight {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: 10;
+    border-radius: inherit;
+  }
+  @keyframes iconPop {
+    0% { transform: scale(1) rotate(0deg); }
+    40% { transform: scale(1.28) rotate(-8deg); }
+    75% { transform: scale(0.94) rotate(4deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
+  @keyframes pinDrop {
+    0% { transform: translate(-50%, -135%) scale(1.15); }
+    60% { transform: translate(-50%, -94%) scale(0.96); }
+    100% { transform: translate(-50%, -100%) scale(1); }
+  }
+  .icon-pop { animation: iconPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .pin-drop { animation: pinDrop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .material-symbols-outlined {
+    transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+  }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased">
+
+<!-- Desktop Top Navigation Bar -->
+<header class="sticky top-0 z-40 bg-surface/95 border-b border-outline-variant/30 backdrop-blur-md">
+  <div class="max-w-7xl mx-auto px-8 py-3.5 flex items-center justify-between gap-6">
+    <a href="#hero-section" class="flex items-center space-x-2.5 shrink-0">
+      <span class="w-2.5 h-2.5 rotate-45 bg-primary-container border border-primary/50 inline-block shrink-0"></span>
+      <span class="font-[&#39;Cinzel&#39;] text-2xl font-bold tracking-[0.16em] uppercase text-primary leading-none">ASN <span class="font-semibold tracking-[0.2em]">Cabs</span></span>
+    </a>
+
+    <nav class="hidden md:flex items-center space-x-7 text-sm font-label-md">
+      <a class="text-primary font-medium hover:text-primary-container transition-colors" href="#hero-section">Home</a>
+      <a class="text-on-surface-variant hover:text-primary-container transition-colors" href="#tours-section">Signature Tours</a>
+      <a class="text-on-surface-variant hover:text-primary-container transition-colors" href="#fleet-section">Our Fleet</a>
+      <a class="text-on-surface-variant hover:text-primary-container transition-colors" href="#about-section">About ASN</a>
+      <a class="text-on-surface-variant hover:text-primary-container transition-colors" href="#services-section">What We Do</a>
+    </nav>
+
+    <div class="flex items-center space-x-4 relative shrink-0">
+      <button id="notif-toggle-btn" aria-label="Toggle notifications" class="group relative text-on-surface-variant hover:text-primary p-1.5 rounded-lg hover:bg-primary-container/20 transition-all duration-200">
+        <span class="material-symbols-outlined text-xl group-hover:rotate-12 group-hover:scale-110 transition-transform duration-200">notifications</span>
+        <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-secondary"></span>
+      </button>
+      <button id="profile-toggle-btn" aria-label="Toggle VIP profile" class="w-9 h-9 rounded-full bg-surface-container-high border border-outline-variant hover:border-primary hover:ring-2 hover:ring-primary-container flex items-center justify-center overflow-hidden transition-all duration-200">
+        <img class="w-full h-full object-cover" alt="ASN Elite Member Profile" src="https://lh3.googleusercontent.com/aida/ALJJyrCyJ8qLJ7gPbVYLT-rlh10huYzpTM5wNu9KBsTbVQInlyySNy504WFstOLklOU0YMyq1mQFd4rkEsvsZu02-cK4jQqYFl9bx5kEzFa7jWvT6L6RKGVtiWu601lDVN3PKHQwyDu_SilCby_6GF2RD0z51wTk3XXoLtfMBSsLqsMe1MHFGhqqNQV_bkjIpz4veSsQsqeacCibhLg1mIQqdZBchG2tafKaQNkQD6fqy2-KkTPWnZ4" data-stitch-original-src="634266500481d3f1===../../assets/2bf8b7ebee2060bc5f870c2e8c9f2c09b8bca23ec47cdbf038a61f9274710387.jpg">
+      </button>
+      <a href="#booking-form" class="btn-sheen hidden sm:inline-flex items-center gap-1.5 bg-primary-container text-on-primary-container font-label-md font-semibold px-4 py-2 rounded-xl hover:opacity-95 transition-all">
+        <span>Book Your Ride</span>
+        <span class="material-symbols-outlined text-base">arrow_forward</span>
+      </a>
+
+      <!-- Notification Popover -->
+      <div id="notif-popover" class="hidden absolute right-0 top-12 w-72 bg-surface-container-lowest border border-outline-variant/40 rounded-xl shadow-2xl p-space-sm z-50 text-left space-y-space-xs">
+        <div class="flex justify-between items-center border-b border-outline-variant/20 pb-1.5">
+          <span class="font-label-md text-label-md text-primary font-semibold">Updates</span>
+          <button id="notif-close-btn" type="button" class="text-on-surface-variant hover:text-primary text-xs font-label-md">Close</button>
+        </div>
+        <div class="p-space-xs rounded-lg bg-surface-container-low text-body-sm text-on-surface">
+          <p class="font-medium text-primary">Chauffeurs Available</p>
+          <p class="text-on-surface-variant text-xs">Priority dispatch active in your area.</p>
+        </div>
+      </div>
+
+      <!-- VIP Profile Popover -->
+      <div id="profile-popover" class="hidden absolute right-0 top-12 w-64 bg-surface-container-lowest border border-outline-variant/40 rounded-xl shadow-2xl p-space-sm z-50 text-left space-y-space-xs">
+        <div class="flex justify-between items-center border-b border-outline-variant/20 pb-1.5">
+          <span class="font-label-md text-label-md text-primary font-semibold">ASN Elite Member</span>
+          <button id="profile-close-btn" type="button" class="text-on-surface-variant hover:text-primary text-xs font-label-md">Close</button>
+        </div>
+        <p class="text-xs text-on-surface-variant">Priority chauffeur dispatch &amp; bespoke tour concierge enabled.</p>
+        <a href="#booking-form" class="drawer-link block text-center bg-primary-container text-on-primary-container rounded-lg py-1.5 text-xs font-label-md font-medium hover:opacity-90">Quick Reserve</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-8 pt-10 pb-16 space-y-20">
+  <!-- 1. Editorial Asymmetric Desktop Hero -->
+  <section id="hero-section" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center scroll-mt-24">
+    <div class="lg:col-span-5 space-y-6 text-left">
+      <div class="space-y-3">
+        <span class="text-xs uppercase tracking-[0.22em] text-primary-container font-label-lg block animate-fade-up">ASN Cabs Elite Service</span>
+        <h1 class="font-display-lg text-display-lg text-on-surface tracking-wide animate-fade-up delay-100">THE ROAD IS CALLING</h1>
+        <p class="text-on-surface-variant text-base leading-relaxed max-w-md animate-fade-up delay-200">
+          Experience unmatched comfort, absolute discretion, and punctual elite transit tailored for your lifestyle across New Delhi and pan-India.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 animate-fade-up delay-300">
+        <a class="btn-sheen group inline-flex items-center justify-center bg-primary-container text-on-primary-container font-label-lg px-6 py-3.5 rounded-xl font-semibold tracking-wide shadow-md hover:opacity-95 hover:-translate-y-0.5 hover:shadow-lg transition-all duration-200" href="#booking-form">
+          Book Your Ride
+          <span class="material-symbols-outlined ml-2 text-lg group-hover:translate-x-1 transition-transform duration-200">arrow_forward</span>
+        </a>
+        <a class="inline-flex items-center justify-center bg-surface-container-high text-primary font-label-lg px-5 py-3.5 rounded-xl border border-outline-variant/40 hover:border-primary-container/60 hover:text-primary-container transition-all duration-200" href="#fleet-section">
+          Explore Fleet
+        </a>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4 pt-4 border-t border-outline-variant/30 animate-fade-up delay-300">
+        <div>
+          <span class="text-primary-container font-headline-md text-lg block">2 Min</span>
+          <span class="text-[11px] uppercase tracking-wider text-on-surface-variant">Avg. Dispatch</span>
+        </div>
+        <div>
+          <span class="text-primary-container font-headline-md text-lg block">ISO 9001</span>
+          <span class="text-[11px] uppercase tracking-wider text-on-surface-variant">Certified Fleet</span>
+        </div>
+        <div>
+          <span class="text-primary-container font-headline-md text-lg block">24 / 7</span>
+          <span class="text-[11px] uppercase tracking-wider text-on-surface-variant">VIP Concierge</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7">
+      <div id="hero-stage" class="rounded-2xl overflow-hidden border border-outline-variant/40 bg-inverse-surface group animate-fade-up delay-200 shadow-2xl relative cursor-pointer">
+        <div id="hero-spotlight" class="absolute inset-0 pointer-events-none z-10 opacity-0 transition-opacity duration-300" style="background: radial-gradient(280px circle at 50% 50%, rgba(255,204,0,0.16), transparent 70%);"></div>
+        <div class="absolute inset-0 pointer-events-none z-10 cinematic-vignette"></div>
+        <div class="absolute top-4 left-4 z-20 inline-flex items-center gap-1.5 bg-inverse-surface/85 backdrop-blur-sm border border-primary-container/40 text-inverse-on-surface px-3 py-1 rounded-full text-[11px] font-label-md uppercase tracking-wider">
+          <span class="relative flex h-2 w-2">
+            <span class="anim-live-ring absolute inline-flex h-full w-full rounded-full bg-primary-container"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-primary-container"></span>
+          </span>
+          <span>Live Dispatch</span>
+        </div>
+        <button id="speed-toggle-btn" type="button" class="group absolute top-4 right-4 z-20 inline-flex items-center gap-1.5 bg-inverse-surface/85 backdrop-blur-sm border border-outline-variant/40 text-primary-container px-3 py-1 rounded-full text-[11px] font-label-md uppercase tracking-wider hover:bg-primary-container hover:text-on-primary-container transition-all">
+          <span class="material-symbols-outlined text-sm group-hover:rotate-45 transition-transform duration-200">speed</span>
+          <span id="speed-label">Cruise</span>
+        </button>
+        <div class="absolute bottom-4 left-4 z-20 inline-flex items-center gap-1.5 bg-inverse-surface/80 backdrop-blur-sm border border-outline-variant/25 text-inverse-on-surface/90 px-3 py-1 rounded-full text-[10px] font-label-md tracking-widest uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          <span>Chauffeur En Route • 2 Min</span>
+        </div>
+        <div class="h-[380px] w-full relative overflow-hidden">
+          <svg class="w-full h-full" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0b0b0c"></stop>
+                <stop offset="70%" stop-color="#1f1d1a"></stop>
+                <stop offset="100%" stop-color="#332c20"></stop>
+              </linearGradient>
+              <radialGradient id="horizonGlow" cx="52%" cy="76%" r="55%">
+                <stop offset="0%" stop-color="#ffcc00" stop-opacity="0.22"></stop>
+                <stop offset="60%" stop-color="#ffcc00" stop-opacity="0.05"></stop>
+                <stop offset="100%" stop-color="#ffcc00" stop-opacity="0"></stop>
+              </radialGradient>
+              <linearGradient id="headlight" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ffcc00" stop-opacity="0.72"></stop>
+                <stop offset="60%" stop-color="#ffcc00" stop-opacity="0.22"></stop>
+                <stop offset="100%" stop-color="#ffcc00" stop-opacity="0"></stop>
+              </linearGradient>
+              <linearGradient id="wetRoad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#171614"></stop>
+                <stop offset="100%" stop-color="#0b0b0c"></stop>
+              </linearGradient>
+            </defs>
+            <rect width="400" height="220" fill="url(#heroSky)"></rect>
+            <rect width="400" height="220" fill="url(#horizonGlow)"></rect>
+            <circle cx="348" cy="34" r="24" fill="#ffcc00" fill-opacity="0.08"></circle>
+            <circle cx="348" cy="34" r="11" fill="#ffcc00" fill-opacity="0.88"></circle>
+            <circle cx="353" cy="31" r="10" fill="#101011"></circle>
+            <g class="anim-skyline" fill="#1d1b18">
+              <rect x="10" y="58" width="32" height="112" rx="2"></rect>
+              <rect x="52" y="34" width="40" height="136" rx="2"></rect>
+              <rect x="102" y="68" width="30" height="102" rx="2"></rect>
+              <rect x="144" y="24" width="46" height="146" rx="2"></rect>
+              <rect x="210" y="58" width="32" height="112" rx="2"></rect>
+              <rect x="252" y="34" width="40" height="136" rx="2"></rect>
+              <rect x="302" y="68" width="30" height="102" rx="2"></rect>
+              <rect x="344" y="24" width="46" height="146" rx="2"></rect>
+              <rect x="410" y="58" width="32" height="112" rx="2"></rect>
+              <rect x="452" y="34" width="40" height="136" rx="2"></rect>
+              <rect x="502" y="68" width="30" height="102" rx="2"></rect>
+              <rect x="544" y="24" width="46" height="146" rx="2"></rect>
+            </g>
+            <g fill="#ffcc00">
+              <rect x="76" y="48" width="6" height="6" class="anim-twinkle"></rect>
+              <rect x="92" y="66" width="6" height="6" class="anim-twinkle" style="animation-delay:0.6s"></rect>
+              <rect x="184" y="42" width="8" height="6" class="anim-twinkle" style="animation-delay:0.3s"></rect>
+              <rect x="202" y="58" width="8" height="6" class="anim-twinkle" style="animation-delay:1.1s"></rect>
+              <rect x="296" y="54" width="6" height="6" class="anim-twinkle" style="animation-delay:0.8s"></rect>
+              <circle cx="48" cy="24" r="1.5" class="anim-twinkle"></circle>
+              <circle cx="145" cy="18" r="1.5" class="anim-twinkle" style="animation-delay:0.9s"></circle>
+              <circle cx="252" cy="22" r="1.5" class="anim-twinkle" style="animation-delay:0.4s"></circle>
+            </g>
+            <g class="anim-lamp">
+              <rect x="0" y="96" width="2.5" height="72" fill="#3b3833"></rect>
+              <path d="M0 96 L12 96" stroke="#3b3833" stroke-width="2"></path>
+              <ellipse cx="10" cy="98" rx="6" ry="2.5" fill="#ffcc00" fill-opacity="0.9"></ellipse>
+              <polygon points="4,98 16,98 34,168 -14,168" fill="#ffcc00" fill-opacity="0.09"></polygon>
+            </g>
+            <g class="anim-lamp" style="animation-delay: -1.6s;">
+              <rect x="0" y="96" width="2.5" height="72" fill="#3b3833"></rect>
+              <path d="M0 96 L12 96" stroke="#3b3833" stroke-width="2"></path>
+              <ellipse cx="10" cy="98" rx="6" ry="2.5" fill="#ffcc00" fill-opacity="0.9"></ellipse>
+              <polygon points="4,98 16,98 34,168 -14,168" fill="#ffcc00" fill-opacity="0.09"></polygon>
+            </g>
+            <rect x="0" y="168" width="400" height="52" fill="url(#wetRoad)"></rect>
+            <line x1="0" y1="168" x2="400" y2="168" stroke="#ffcc00" stroke-opacity="0.5" stroke-width="1.5"></line>
+            <g class="anim-road" stroke="#f5f0e8" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="22 26">
+              <line x1="-48" y1="194" x2="448" y2="194"></line>
+            </g>
+            <ellipse cx="330" cy="176" rx="46" ry="5" fill="#ffcc00" fill-opacity="0.16"></ellipse>
+            <ellipse cx="98" cy="175" rx="14" ry="3.5" fill="#e63b2e" fill-opacity="0.18"></ellipse>
+            <g stroke="#ffcc00" stroke-opacity="0.38" stroke-width="1.5" stroke-linecap="round">
+              <line x1="48" y1="138" x2="86" y2="138" class="anim-speed"></line>
+              <line x1="34" y1="150" x2="76" y2="150" class="anim-speed" style="animation-delay:0.5s"></line>
+            </g>
+            <g fill="#ffcc00">
+              <circle cx="340" cy="154" r="2" class="anim-bokeh"></circle>
+              <circle cx="366" cy="144" r="1.4" class="anim-bokeh" style="animation-delay:1.2s"></circle>
+              <circle cx="318" cy="160" r="1.6" class="anim-bokeh" style="animation-delay:2.1s"></circle>
+            </g>
+            <ellipse cx="200" cy="178" rx="112" ry="6" fill="#000" fill-opacity="0.72"></ellipse>
+            <g class="anim-suspension">
+              <polygon points="295,152 398,136 398,176 295,162" fill="url(#headlight)" class="anim-beam"></polygon>
+              <ellipse cx="96" cy="147" rx="10" ry="6" fill="#e63b2e" fill-opacity="0.32"></ellipse>
+              <path d="M96 158 Q98 140 122 138 L152 120 Q176 112 222 114 L268 134 Q298 138 304 152 L302 165 L96 165 Z" fill="#1a1a1a" stroke="#ffcc00" stroke-width="1.8"></path>
+              <path d="M156 123 Q178 117 218 119 L254 134 L148 134 Z" fill="#2f2d29" stroke="#ffcc00" stroke-opacity="0.35" stroke-width="0.8"></path>
+              <line x1="196" y1="119" x2="196" y2="162" stroke="#ffcc00" stroke-opacity="0.25" stroke-width="1"></line>
+              <line x1="112" y1="149" x2="288" y2="149" stroke="#ffcc00" stroke-width="1.2" stroke-opacity="0.75"></line>
+              <rect x="96" y="144" width="6" height="5" rx="1" fill="#e63b2e"></rect>
+              <rect x="296" y="147" width="6" height="5" rx="1" fill="#ffcc00"></rect>
+              <circle cx="138" cy="166" r="18" fill="#121212"></circle>
+              <circle cx="262" cy="166" r="18" fill="#121212"></circle>
+            </g>
+            <g fill="none" stroke="#ffcc00" stroke-linecap="round">
+              <path d="M312 134 Q260 112 200 105 T92 122" stroke-width="1.2" stroke-opacity="0.5" class="anim-airflow"></path>
+              <path d="M318 144 Q266 124 204 118 T86 134" stroke-width="0.9" stroke-opacity="0.35" class="anim-airflow" style="animation-delay:-1.1s"></path>
+            </g>
+            <g transform="translate(138 166)">
+              <g class="anim-wheel">
+                <circle r="15" fill="#111" stroke="#f5f0e8" stroke-width="2"></circle>
+                <line x1="-10" y1="0" x2="10" y2="0" stroke="#ffcc00" stroke-width="1.2"></line>
+                <line x1="0" y1="-10" x2="0" y2="10" stroke="#ffcc00" stroke-width="1.2"></line>
+                <line x1="-7" y1="-7" x2="7" y2="7" stroke="#ffcc00" stroke-width="1"></line>
+                <circle r="5" fill="#ffcc00"></circle>
+              </g>
+            </g>
+            <g transform="translate(262 166)">
+              <g class="anim-wheel">
+                <circle r="15" fill="#111" stroke="#f5f0e8" stroke-width="2"></circle>
+                <line x1="-10" y1="0" x2="10" y2="0" stroke="#ffcc00" stroke-width="1.2"></line>
+                <line x1="0" y1="-10" x2="0" y2="10" stroke="#ffcc00" stroke-width="1.2"></line>
+                <line x1="-7" y1="-7" x2="7" y2="7" stroke="#ffcc00" stroke-width="1"></line>
+                <circle r="5" fill="#ffcc00"></circle>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Signature Tours 2x2 Desktop Grid -->
+  <section id="tours-section" class="space-y-6 scroll-mt-24">
+    <div class="flex justify-between items-end">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-primary-container font-label-lg">Curated Journeys</span>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">SIGNATURE TOURS</h2>
+      </div>
+      <a class="text-primary-container text-sm font-label-md hover:underline" href="#booking-form">Customize a Tour →</a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Tour 1 -->
+      <div class="bg-surface-container rounded-xl overflow-hidden border border-outline-variant/30 group flex flex-row hover:-translate-y-1 hover:shadow-xl hover:border-primary-container/50 transition-all duration-300">
+        <div class="w-44 shrink-0 relative overflow-hidden bg-surface-container-high">
+          <svg class="w-full h-full" viewBox="0 0 140 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="tajSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e8dfd1"></stop>
+                <stop offset="100%" stop-color="#f5e6c8"></stop>
+              </linearGradient>
+            </defs>
+            <rect width="140" height="160" fill="url(#tajSky)"></rect>
+            <circle cx="70" cy="68" r="46" fill="#ffcc00" fill-opacity="0.14" class="anim-twinkle"></circle>
+            <circle cx="70" cy="68" r="28" fill="#ffcc00"></circle>
+            <g fill="#1a1a1a">
+              <rect x="30" y="96" width="80" height="44"></rect>
+              <path d="M48 96 Q70 60 92 96 Z"></path>
+              <rect x="68" y="58" width="4" height="14"></rect>
+              <rect x="20" y="78" width="6" height="62"></rect>
+              <rect x="114" y="78" width="6" height="62"></rect>
+              <path d="M62 140 L62 118 Q70 106 78 118 L78 140 Z" fill="#f5f0e8"></path>
+            </g>
+            <rect x="0" y="140" width="140" height="20" fill="#d6e3ff" fill-opacity="0.45"></rect>
+            <g class="anim-shimmer" stroke="#ffcc00" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round">
+              <line x1="48" y1="146" x2="92" y2="146"></line>
+              <line x1="56" y1="152" x2="84" y2="152"></line>
+            </g>
+          </svg>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <span class="inline-block bg-surface/80 px-2.5 py-0.5 rounded text-primary-container text-[11px] font-label-md border border-outline-variant/40">3 Days / 2 Nights</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface">Golden Triangle</h3>
+            <p class="text-body-sm text-on-surface-variant leading-relaxed">Explore Delhi, Agra, and Jaipur in ultimate comfort with a dedicated private chauffeur.</p>
+          </div>
+          <div class="flex justify-between items-center pt-2 border-t border-outline-variant/20">
+            <span class="text-primary-container font-headline-md text-lg">₹24,999</span>
+            <button type="button" class="bg-surface-container-high text-primary px-3.5 py-1.5 rounded-lg text-label-md border border-outline-variant/40 hover:bg-primary-container hover:text-on-primary-container transition-all">Book Tour</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tour 2 -->
+      <div class="bg-surface-container rounded-xl overflow-hidden border border-outline-variant/30 group flex flex-row hover:-translate-y-1 hover:shadow-xl hover:border-primary-container/50 transition-all duration-300">
+        <div class="w-44 shrink-0 relative overflow-hidden bg-surface-container-high">
+          <svg class="w-full h-full" viewBox="0 0 140 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="alpineSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a8c6ff"></stop>
+                <stop offset="100%" stop-color="#e8f0ff"></stop>
+              </linearGradient>
+            </defs>
+            <rect width="140" height="160" fill="url(#alpineSky)"></rect>
+            <g class="anim-drift" fill="#ffffff" fill-opacity="0.85">
+              <ellipse cx="42" cy="40" rx="22" ry="9"></ellipse>
+              <ellipse cx="96" cy="54" rx="20" ry="8"></ellipse>
+            </g>
+            <polygon points="-10,160 45,62 100,160" fill="#4a4a4a"></polygon>
+            <polygon points="45,62 32,86 46,82 58,86" fill="#ffffff"></polygon>
+            <polygon points="40,160 95,48 150,160" fill="#1a1a1a"></polygon>
+            <polygon points="95,48 80,76 96,72 110,76" fill="#ffffff"></polygon>
+            <g class="anim-fog" fill="#ffffff" fill-opacity="0.35">
+              <ellipse cx="48" cy="144" rx="44" ry="10"></ellipse>
+              <ellipse cx="105" cy="152" rx="40" ry="9"></ellipse>
+            </g>
+            <g fill="#ffffff">
+              <circle cx="26" cy="20" r="1.5" class="anim-snow"></circle>
+              <circle cx="62" cy="12" r="1.8" class="anim-snow" style="animation-delay:1.1s"></circle>
+              <circle cx="104" cy="24" r="1.4" class="anim-snow" style="animation-delay:2.2s"></circle>
+              <circle cx="122" cy="16" r="1.6" class="anim-snow" style="animation-delay:0.6s"></circle>
+            </g>
+          </svg>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <span class="inline-block bg-surface/80 px-2.5 py-0.5 rounded text-primary-container text-[11px] font-label-md border border-outline-variant/40">5 Days / 4 Nights</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface">Himalayan Escape</h3>
+            <p class="text-body-sm text-on-surface-variant leading-relaxed">Ascend into the majestic mountains with our robust, all-terrain luxury SUVs.</p>
+          </div>
+          <div class="flex justify-between items-center pt-2 border-t border-outline-variant/20">
+            <span class="text-primary-container font-headline-md text-lg">₹42,500</span>
+            <button type="button" class="bg-surface-container-high text-primary px-3.5 py-1.5 rounded-lg text-label-md border border-outline-variant/40 hover:bg-primary-container hover:text-on-primary-container transition-all">Book Tour</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tour 3 -->
+      <div class="bg-surface-container rounded-xl overflow-hidden border border-outline-variant/30 group flex flex-row hover:-translate-y-1 hover:shadow-xl hover:border-primary-container/50 transition-all duration-300">
+        <div class="w-44 shrink-0 relative overflow-hidden bg-surface-container-high">
+          <svg class="w-full h-full" viewBox="0 0 140 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="palaceGlow" cx="50%" cy="72%" r="60%">
+                <stop offset="0%" stop-color="#ffcc00" stop-opacity="0.28"></stop>
+                <stop offset="100%" stop-color="#141414" stop-opacity="0"></stop>
+              </radialGradient>
+            </defs>
+            <rect width="140" height="160" fill="#141414"></rect>
+            <rect width="140" height="160" fill="url(#palaceGlow)"></rect>
+            <g fill="#ffcc00">
+              <circle cx="28" cy="30" r="2" class="anim-twinkle"></circle>
+              <circle cx="110" cy="24" r="2" class="anim-twinkle" style="animation-delay:0.7s"></circle>
+              <circle cx="70" cy="20" r="1.5" class="anim-twinkle" style="animation-delay:1.2s"></circle>
+            </g>
+            <g fill="#ffcc00" fill-opacity="0.92">
+              <rect x="24" y="88" width="92" height="72"></rect>
+              <path d="M48 88 Q70 58 92 88 Z"></path>
+              <path d="M24 88 Q36 68 48 88 Z"></path>
+              <path d="M92 88 Q104 68 116 88 Z"></path>
+              <rect x="44" y="106" width="12" height="20" rx="6" fill="#141414"></rect>
+              <rect x="64" y="102" width="12" height="24" rx="6" fill="#141414"></rect>
+              <rect x="84" y="106" width="12" height="20" rx="6" fill="#141414"></rect>
+              <circle cx="50" cy="116" r="3" fill="#ffcc00" class="anim-flicker"></circle>
+              <circle cx="70" cy="114" r="3.5" fill="#ffcc00" class="anim-flicker" style="animation-delay:0.4s"></circle>
+              <circle cx="90" cy="116" r="3" fill="#ffcc00" class="anim-flicker" style="animation-delay:0.9s"></circle>
+            </g>
+          </svg>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <span class="inline-block bg-surface/80 px-2.5 py-0.5 rounded text-primary-container text-[11px] font-label-md border border-outline-variant/40">4 Days / 3 Nights</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface">Royal Rajasthan</h3>
+            <p class="text-body-sm text-on-surface-variant leading-relaxed">Experience heritage hotels and majestic desert vistas in royal style.</p>
+          </div>
+          <div class="flex justify-between items-center pt-2 border-t border-outline-variant/20">
+            <span class="text-primary-container font-headline-md text-lg">₹35,000</span>
+            <button type="button" class="bg-surface-container-high text-primary px-3.5 py-1.5 rounded-lg text-label-md border border-outline-variant/40 hover:bg-primary-container hover:text-on-primary-container transition-all">Book Tour</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tour 4 -->
+      <div class="bg-surface-container rounded-xl overflow-hidden border border-outline-variant/30 group flex flex-row hover:-translate-y-1 hover:shadow-xl hover:border-primary-container/50 transition-all duration-300">
+        <div class="w-44 shrink-0 relative overflow-hidden bg-surface-container-high">
+          <svg class="w-full h-full" viewBox="0 0 140 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lagoonSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f5e9d4"></stop>
+                <stop offset="100%" stop-color="#f5f0e8"></stop>
+              </linearGradient>
+            </defs>
+            <rect width="140" height="160" fill="url(#lagoonSky)"></rect>
+            <circle cx="102" cy="40" r="24" fill="#ffcc00" fill-opacity="0.16" class="anim-twinkle"></circle>
+            <circle cx="102" cy="40" r="16" fill="#ffcc00"></circle>
+            <g class="anim-palm" transform="translate(22 122)">
+              <path d="M0 0 Q6 -28 2 -52" stroke="#4a4a4a" stroke-width="3" fill="none"></path>
+              <path d="M2 -52 Q-14 -58 -20 -46" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+              <path d="M2 -52 Q18 -60 24 -48" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+              <path d="M2 -52 Q14 -44 18 -34" stroke="#4a4a4a" stroke-width="2" fill="none" stroke-linecap="round"></path>
+            </g>
+            <g class="anim-bob">
+              <path d="M28 106 L114 106 L102 122 L40 122 Z" fill="#1a1a1a"></path>
+              <path d="M42 106 Q71 72 100 106 Z" fill="#4a4a4a"></path>
+              <rect x="65" y="88" width="12" height="12" rx="2" fill="#ffcc00"></rect>
+            </g>
+            <g class="anim-drift" fill="none" stroke="#0055ff" stroke-opacity="0.45" stroke-width="2.5">
+              <path d="M-10 126 Q15 120 40 126 T90 126 T140 126 T180 126"></path>
+              <path d="M-10 140 Q15 134 40 140 T90 140 T140 140 T180 140"></path>
+            </g>
+            <line x1="78" y1="148" x2="120" y2="148" stroke="#ffcc00" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" class="anim-shimmer"></line>
+          </svg>
+        </div>
+        <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+          <div class="space-y-1.5">
+            <span class="inline-block bg-surface/80 px-2.5 py-0.5 rounded text-primary-container text-[11px] font-label-md border border-outline-variant/40">4 Days / 3 Nights</span>
+            <h3 class="font-headline-md text-headline-md text-on-surface">Kerala Backwaters</h3>
+            <p class="text-body-sm text-on-surface-variant leading-relaxed">Glide through serene tropical lagoons and lush palm groves in absolute relaxation.</p>
+          </div>
+          <div class="flex justify-between items-center pt-2 border-t border-outline-variant/20">
+            <span class="text-primary-container font-headline-md text-lg">₹29,999</span>
+            <button type="button" class="bg-surface-container-high text-primary px-3.5 py-1.5 rounded-lg text-label-md border border-outline-variant/40 hover:bg-primary-container hover:text-on-primary-container transition-all">Book Tour</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Our Fleet 4-Column Desktop Matrix -->
+  <section id="fleet-section" class="space-y-6 scroll-mt-24">
+    <div class="flex justify-between items-end">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-primary-container font-label-lg">Elite Selection</span>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">OUR FLEET</h2>
+      </div>
+      <span class="text-xs text-on-surface-variant font-label-md">Select a class to prefill your reservation</span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- SUV -->
+      <div class="bg-surface-container-high p-4 rounded-xl border border-primary-container/50 flex flex-col justify-between space-y-4 relative hover:shadow-xl transition-all duration-300">
+        <div class="absolute -top-3 right-4 bg-primary-container text-on-primary-container text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full tracking-wider">Most Popular</div>
+        <div class="space-y-3">
+          <div class="h-36 rounded-lg overflow-hidden relative bg-inverse-surface">
+            <svg class="w-full h-full" viewBox="0 0 220 140" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="220" height="140" fill="#1a1a1a"></rect>
+              <polygon points="0,104 60,54 125,104" fill="#2c2a26"></polygon>
+              <polygon points="85,104 155,44 220,104" fill="#24221f"></polygon>
+              <rect x="0" y="104" width="220" height="36" fill="#121212"></rect>
+              <line x1="-48" y1="122" x2="268" y2="122" stroke="#ffcc00" stroke-width="2.5" stroke-dasharray="18 22" class="anim-road"></line>
+              <ellipse cx="110" cy="113" rx="68" ry="5" fill="#000" fill-opacity="0.6"></ellipse>
+              <g class="anim-suspension">
+                <path d="M46 92 L52 72 L78 60 L146 60 L166 76 L174 92 L172 101 L46 101 Z" fill="#1a1a1a" stroke="#ffcc00" stroke-width="1.6"></path>
+                <rect x="82" y="66" width="26" height="13" rx="2" fill="#333"></rect>
+                <rect x="114" y="66" width="26" height="13" rx="2" fill="#333"></rect>
+                <circle cx="76" cy="102" r="14" fill="#121212"></circle>
+                <circle cx="148" cy="102" r="14" fill="#121212"></circle>
+              </g>
+              <g transform="translate(76 102)">
+                <g class="anim-wheel">
+                  <circle r="12" fill="#111" stroke="#f5f0e8" stroke-width="2"></circle>
+                  <line x1="-8" y1="0" x2="8" y2="0" stroke="#ffcc00" stroke-width="1"></line>
+                  <line x1="0" y1="-8" x2="0" y2="8" stroke="#ffcc00" stroke-width="1"></line>
+                  <circle r="4.5" fill="#ffcc00"></circle>
+                </g>
+              </g>
+              <g transform="translate(148 102)">
+                <g class="anim-wheel">
+                  <circle r="12" fill="#111" stroke="#f5f0e8" stroke-width="2"></circle>
+                  <line x1="-8" y1="0" x2="8" y2="0" stroke="#ffcc00" stroke-width="1"></line>
+                  <line x1="0" y1="-8" x2="0" y2="8" stroke="#ffcc00" stroke-width="1"></line>
+                  <circle r="4.5" fill="#ffcc00"></circle>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="flex justify-between items-center">
+            <h3 class="font-headline-md text-headline-md text-on-surface">SUV</h3>
+            <span class="text-[11px] bg-primary-container/20 text-primary-container px-2 py-0.5 rounded font-label-md">6 Passengers</span>
+          </div>
+          <p class="text-body-sm text-on-surface-variant">Toyota Fortuner or equivalent. Superior comfort for family and long trips.</p>
+        </div>
+        <div class="border-t border-outline-variant/20 pt-3 flex items-center justify-between">
+          <span class="font-headline-md text-lg text-primary-container">₹25 / km</span>
+          <button type="button" class="bg-primary-container text-on-primary-container px-4 py-1.5 rounded-lg text-label-md font-semibold hover:opacity-90">Select</button>
+        </div>
+      </div>
+
+      <!-- Sedan -->
+      <div class="bg-surface-container p-4 rounded-xl border border-outline-variant/30 flex flex-col justify-between space-y-4 hover:shadow-xl transition-all duration-300">
+        <div class="space-y-3">
+          <div class="h-36 rounded-lg overflow-hidden relative bg-inverse-surface">
+            <svg class="w-full h-full" viewBox="0 0 180 100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="180" height="100" fill="#1a1a1a"></rect>
+              <line x1="-40" y1="84" x2="220" y2="84" stroke="#ffcc00" stroke-width="2" stroke-dasharray="14 18" class="anim-road"></line>
+              <ellipse cx="91" cy="82" rx="64" ry="4" fill="#000" fill-opacity="0.6"></ellipse>
+              <g class="anim-suspension">
+                <path d="M26 68 Q30 56 48 54 L68 42 Q88 38 114 40 L138 52 Q154 55 156 68 L154 73 L26 73 Z" fill="#1a1a1a" stroke="#f5f0e8" stroke-width="1.4"></path>
+                <circle cx="54" cy="74" r="11" fill="#1a1a1a"></circle>
+                <circle cx="128" cy="74" r="11" fill="#1a1a1a"></circle>
+              </g>
+              <g transform="translate(54 74)">
+                <g class="anim-wheel">
+                  <circle r="9" fill="#111" stroke="#ffcc00" stroke-width="2"></circle>
+                  <line x1="-6" y1="0" x2="6" y2="0" stroke="#f5f0e8" stroke-width="1"></line>
+                  <line x1="0" y1="-6" x2="0" y2="6" stroke="#f5f0e8" stroke-width="1"></line>
+                </g>
+              </g>
+              <g transform="translate(128 74)">
+                <g class="anim-wheel">
+                  <circle r="9" fill="#111" stroke="#ffcc00" stroke-width="2"></circle>
+                  <line x1="-6" y1="0" x2="6" y2="0" stroke="#f5f0e8" stroke-width="1"></line>
+                  <line x1="0" y1="-6" x2="0" y2="6" stroke="#f5f0e8" stroke-width="1"></line>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="flex justify-between items-center">
+            <h3 class="font-headline-md text-headline-md text-on-surface">Sedan</h3>
+            <span class="text-[11px] bg-primary-container/20 text-primary-container px-2 py-0.5 rounded font-label-md">3 Passengers</span>
+          </div>
+          <p class="text-body-sm text-on-surface-variant">Toyota Camry or equivalent. Ideal for corporate transit and city travel.</p>
+        </div>
+        <div class="border-t border-outline-variant/20 pt-3 flex items-center justify-between">
+          <span class="font-headline-md text-lg text-primary-container">₹18 / km</span>
+          <button type="button" class="bg-primary-container text-on-primary-container px-4 py-1.5 rounded-lg text-label-md font-semibold hover:opacity-90">Select</button>
+        </div>
+      </div>
+
+      <!-- Tempo Traveller -->
+      <div class="bg-surface-container p-4 rounded-xl border border-outline-variant/30 flex flex-col justify-between space-y-4 hover:shadow-xl transition-all duration-300">
+        <div class="space-y-3">
+          <div class="h-36 rounded-lg overflow-hidden relative bg-inverse-surface">
+            <svg class="w-full h-full" viewBox="0 0 180 100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="180" height="100" fill="#1a1a1a"></rect>
+              <line x1="-40" y1="84" x2="220" y2="84" stroke="#ffcc00" stroke-width="2" stroke-dasharray="14 18" class="anim-road"></line>
+              <ellipse cx="90" cy="82" rx="66" ry="4" fill="#000" fill-opacity="0.6"></ellipse>
+              <g class="anim-suspension">
+                <path d="M24 72 L24 40 Q24 34 32 34 L132 34 Q146 34 154 52 L156 72 Z" fill="#1a1a1a" stroke="#f5f0e8" stroke-width="1.4"></path>
+                <rect x="34" y="42" width="20" height="12" rx="2" fill="#ffcc00" fill-opacity="0.75"></rect>
+                <rect x="60" y="42" width="20" height="12" rx="2" fill="#ffcc00" fill-opacity="0.75"></rect>
+                <rect x="86" y="42" width="20" height="12" rx="2" fill="#ffcc00" fill-opacity="0.75"></rect>
+                <rect x="112" y="42" width="22" height="12" rx="2" fill="#ffcc00" fill-opacity="0.75"></rect>
+                <circle cx="50" cy="74" r="11" fill="#1a1a1a"></circle>
+                <circle cx="130" cy="74" r="11" fill="#1a1a1a"></circle>
+              </g>
+              <g transform="translate(50 74)">
+                <g class="anim-wheel">
+                  <circle r="9" fill="#111" stroke="#ffcc00" stroke-width="2"></circle>
+                  <line x1="-6" y1="0" x2="6" y2="0" stroke="#f5f0e8" stroke-width="1"></line>
+                  <line x1="0" y1="-6" x2="0" y2="6" stroke="#f5f0e8" stroke-width="1"></line>
+                </g>
+              </g>
+              <g transform="translate(130 74)">
+                <g class="anim-wheel">
+                  <circle r="9" fill="#111" stroke="#ffcc00" stroke-width="2"></circle>
+                  <line x1="-6" y1="0" x2="6" y2="0" stroke="#f5f0e8" stroke-width="1"></line>
+                  <line x1="0" y1="-6" x2="0" y2="6" stroke="#f5f0e8" stroke-width="1"></line>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="flex justify-between items-center">
+            <h3 class="font-headline-md text-headline-md text-on-surface">Tempo Traveller</h3>
+            <span class="text-[11px] bg-primary-container/20 text-primary-container px-2 py-0.5 rounded font-label-md">12+ Pax</span>
+          </div>
+          <p class="text-body-sm text-on-surface-variant">Luxury Maharaja seating with individual screens and ample luggage space.</p>
+        </div>
+        <div class="border-t border-outline-variant/20 pt-3 flex items-center justify-between">
+          <span class="font-headline-md text-lg text-primary-container">₹38 / km</span>
+          <button type="button" class="bg-primary-container text-on-primary-container px-4 py-1.5 rounded-lg text-label-md font-semibold hover:opacity-90">Select</button>
+        </div>
+      </div>
+
+      <!-- Luxury -->
+      <div class="bg-surface-container p-4 rounded-xl border border-outline-variant/30 flex flex-col justify-between space-y-4 hover:shadow-xl transition-all duration-300">
+        <div class="space-y-3">
+          <div class="h-36 rounded-lg overflow-hidden relative bg-inverse-surface">
+            <svg class="w-full h-full" viewBox="0 0 220 140" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="220" height="140" fill="#1a1a1a"></rect>
+              <polygon points="70,0 130,0 175,140 35,140" fill="#ffcc00" fill-opacity="0.18" class="anim-sweep"></polygon>
+              <ellipse cx="110" cy="112" rx="82" ry="7" fill="#ffcc00" fill-opacity="0.22"></ellipse>
+              <g class="anim-suspension">
+                <path d="M34 94 Q38 78 60 76 L86 60 Q110 54 146 56 L176 72 Q190 76 192 94 L190 103 L34 103 Z" fill="#1a1a1a" stroke="#ffcc00" stroke-width="1.8"></path>
+                <path d="M88 63 Q110 58 142 60 L168 72 L78 72 Z" fill="#2f2d29"></path>
+                <circle cx="68" cy="104" r="14" fill="#1a1a1a"></circle>
+                <circle cx="158" cy="104" r="14" fill="#1a1a1a"></circle>
+              </g>
+              <g transform="translate(68 104)">
+                <g class="anim-wheel">
+                  <circle r="12" fill="#111" stroke="#f5f0e8" stroke-width="2"></circle>
+                  <line x1="-8" y1="0" x2="8" y2="0" stroke="#ffcc00" stroke-width="1"></line>
+                  <line x1="0" y1="-8" x2="0" y2="8" stroke="#ffcc00" stroke-width="1"></line>
+                  <circle r="4.5" fill="#ffcc00"></circle>
+                </g>
+              </g>
+              <g transform="translate(158 104)">
+                <g class="anim-wheel">
+                  <circle r="12" fill="#111" stroke="#f5f0e8" stroke-width="2"></circle>
+                  <line x1="-8" y1="0" x2="8" y2="0" stroke="#ffcc00" stroke-width="1"></line>
+                  <line x1="0" y1="-8" x2="0" y2="8" stroke="#ffcc00" stroke-width="1"></line>
+                  <circle r="4.5" fill="#ffcc00"></circle>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="flex justify-between items-center">
+            <h3 class="font-headline-md text-headline-md text-on-surface">Luxury</h3>
+            <span class="text-[11px] bg-primary-container/20 text-primary-container px-2 py-0.5 rounded font-label-md">3 Passengers</span>
+          </div>
+          <p class="text-body-sm text-on-surface-variant">Mercedes S-Class or BMW 7 Series. The absolute pinnacle of elite transit.</p>
+        </div>
+        <div class="border-t border-outline-variant/20 pt-3 flex items-center justify-between">
+          <span class="font-headline-md text-lg text-primary-container">₹65 / km</span>
+          <button type="button" class="bg-primary-container text-on-primary-container px-4 py-1.5 rounded-lg text-label-md font-semibold hover:opacity-90">Select</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. About ASN Cabs Widescreen Editorial Banner -->
+  <section id="about-section" class="space-y-6 scroll-mt-24">
+    <div class="flex justify-between items-end">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-primary-container font-label-lg">Est. 2012 • New Delhi &amp; Pan-India</span>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">ABOUT ASN CABS</h2>
+      </div>
+      <span class="text-xs font-label-md text-primary-container bg-primary-container/20 px-3 py-1 rounded-full border border-primary-container/40 whitespace-nowrap shrink-0">ISO 9001 Certified</span>
+    </div>
+
+    <div class="bg-inverse-surface text-inverse-on-surface p-8 rounded-2xl border border-primary-container/30 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="space-y-2">
+          <span class="font-[&#39;Cinzel&#39;] text-xl font-bold tracking-[0.14em] text-primary-container uppercase block">The ASN Standard</span>
+          <p class="text-sm text-inverse-on-surface/85 leading-relaxed">
+            For over a decade, ASN Cabs has defined private chauffeured mobility across New Delhi, Agra, Jaipur, the Himalayas, and Kerala. Every journey pairs late-model executive vehicles with uniformed, multilingual chauffeurs and 24/7 concierge dispatch.
+          </p>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-inverse-on-surface/15 text-center">
+          <div class="bg-inverse-on-surface/5 rounded-xl p-3 border border-inverse-on-surface/10">
+            <span class="font-headline-md text-2xl text-primary-container block leading-tight">12+ Yrs</span>
+            <span class="text-[11px] uppercase tracking-wider text-inverse-on-surface/70 font-label-md">Heritage</span>
+          </div>
+          <div class="bg-inverse-on-surface/5 rounded-xl p-3 border border-inverse-on-surface/10">
+            <span class="font-headline-md text-2xl text-primary-container block leading-tight">50k+</span>
+            <span class="text-[11px] uppercase tracking-wider text-inverse-on-surface/70 font-label-md">Elite Trips</span>
+          </div>
+          <div class="bg-inverse-on-surface/5 rounded-xl p-3 border border-inverse-on-surface/10">
+            <span class="font-headline-md text-2xl text-primary-container block leading-tight">99.8%</span>
+            <span class="text-[11px] uppercase tracking-wider text-inverse-on-surface/70 font-label-md">On-Time</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 grid grid-cols-1 gap-3">
+        <button type="button" class="about-pillar-btn group flex items-center gap-3 bg-inverse-on-surface/10 hover:bg-primary-container hover:text-on-primary-container rounded-xl px-4 py-3.5 text-left transition-all duration-200 border border-inverse-on-surface/15">
+          <span class="material-symbols-outlined text-xl text-primary-container group-hover:text-on-primary-container">shield_person</span>
+          <div class="min-w-0">
+            <span class="block text-sm font-label-md font-semibold">Vetted Chauffeurs</span>
+            <span class="block text-xs opacity-75">Multilingual, uniformed &amp; background-verified</span>
+          </div>
+        </button>
+        <button type="button" class="about-pillar-btn group flex items-center gap-3 bg-inverse-on-surface/10 hover:bg-primary-container hover:text-on-primary-container rounded-xl px-4 py-3.5 text-left transition-all duration-200 border border-inverse-on-surface/15">
+          <span class="material-symbols-outlined text-xl text-primary-container group-hover:text-on-primary-container">support_agent</span>
+          <div class="min-w-0">
+            <span class="block text-sm font-label-md font-semibold">24/7 Concierge</span>
+            <span class="block text-xs opacity-75">Live GPS telemetry &amp; real-time flight sync</span>
+          </div>
+        </button>
+        <button type="button" class="about-pillar-btn group flex items-center gap-3 bg-inverse-on-surface/10 hover:bg-primary-container hover:text-on-primary-container rounded-xl px-4 py-3.5 text-left transition-all duration-200 border border-inverse-on-surface/15">
+          <span class="material-symbols-outlined text-xl text-primary-container group-hover:text-on-primary-container">workspace_premium</span>
+          <div class="min-w-0">
+            <span class="block text-sm font-label-md font-semibold">Cabin Amenities</span>
+            <span class="block text-xs opacity-75">Complimentary Wi-Fi, chilled water &amp; dailies</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. What We Do 3-Column Desktop Grid -->
+  <section id="services-section" class="space-y-6 scroll-mt-24">
+    <div class="flex justify-between items-end">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-primary-container font-label-lg">Excellence Guaranteed</span>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">WHAT WE DO</h2>
+      </div>
+      <span class="text-xs font-label-md text-on-surface-variant">Click a service to highlight</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="group bg-surface-container p-5 rounded-xl border border-outline-variant/30 hover:border-primary-container/60 transition-all duration-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="service-icon-box w-11 h-11 rounded-lg bg-primary-container/15 text-primary-container flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary-container group-hover:scale-110 group-hover:rotate-3 transition-all duration-200">
+            <span class="material-symbols-outlined">airport_shuttle</span>
+          </div>
+          <span class="text-[11px] bg-surface px-2 py-0.5 rounded border border-outline-variant/40 text-primary-container font-label-md">60m Free Wait</span>
+        </div>
+        <div>
+          <h3 class="font-label-lg text-on-surface font-semibold">Airport Transfers</h3>
+          <p class="text-body-sm text-on-surface-variant mt-1">Seamless IGI &amp; domestic terminal pickups with real-time flight tracking and name-board greet.</p>
+        </div>
+      </div>
+
+      <div class="group bg-surface-container p-5 rounded-xl border border-outline-variant/30 hover:border-primary-container/60 transition-all duration-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="service-icon-box w-11 h-11 rounded-lg bg-primary-container/15 text-primary-container flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary-container group-hover:scale-110 group-hover:rotate-3 transition-all duration-200">
+            <span class="material-symbols-outlined">tour</span>
+          </div>
+          <span class="text-[11px] bg-surface px-2 py-0.5 rounded border border-outline-variant/40 text-primary-container font-label-md">Bespoke</span>
+        </div>
+        <div>
+          <h3 class="font-label-lg text-on-surface font-semibold">Custom Tours</h3>
+          <p class="text-body-sm text-on-surface-variant mt-1">Curated heritage, palace &amp; hill-station itineraries with local route experts.</p>
+        </div>
+      </div>
+
+      <div class="group bg-surface-container p-5 rounded-xl border border-outline-variant/30 hover:border-primary-container/60 transition-all duration-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="service-icon-box w-11 h-11 rounded-lg bg-primary-container/15 text-primary-container flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary-container group-hover:scale-110 group-hover:rotate-3 transition-all duration-200">
+            <span class="material-symbols-outlined">schedule</span>
+          </div>
+          <span class="text-[11px] bg-surface px-2 py-0.5 rounded border border-outline-variant/40 text-primary-container font-label-md">4h / 8h / 12h</span>
+        </div>
+        <div>
+          <h3 class="font-label-lg text-on-surface font-semibold">Hourly Hire</h3>
+          <p class="text-body-sm text-on-surface-variant mt-1">Dedicated chauffeur on standby for multi-stop city meetings and shopping.</p>
+        </div>
+      </div>
+
+      <div class="group bg-surface-container p-5 rounded-xl border border-outline-variant/30 hover:border-primary-container/60 transition-all duration-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="service-icon-box w-11 h-11 rounded-lg bg-primary-container/15 text-primary-container flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary-container group-hover:scale-110 group-hover:rotate-3 transition-all duration-200">
+            <span class="material-symbols-outlined">route</span>
+          </div>
+          <span class="text-[11px] bg-surface px-2 py-0.5 rounded border border-outline-variant/40 text-primary-container font-label-md">Zero Surge</span>
+        </div>
+        <div>
+          <h3 class="font-label-lg text-on-surface font-semibold">Intercity Travel</h3>
+          <p class="text-body-sm text-on-surface-variant mt-1">Door-to-door outstation transfers with transparent flat-rate highway billing.</p>
+        </div>
+      </div>
+
+      <div class="group bg-surface-container p-5 rounded-xl border border-outline-variant/30 hover:border-primary-container/60 transition-all duration-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="service-icon-box w-11 h-11 rounded-lg bg-primary-container/15 text-primary-container flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary-container group-hover:scale-110 group-hover:rotate-3 transition-all duration-200">
+            <span class="material-symbols-outlined">celebration</span>
+          </div>
+          <span class="text-[11px] bg-surface px-2 py-0.5 rounded border border-outline-variant/40 text-primary-container font-label-md">VIP Convoys</span>
+        </div>
+        <div>
+          <h3 class="font-label-lg text-on-surface font-semibold">Events &amp; Weddings</h3>
+          <p class="text-body-sm text-on-surface-variant mt-1">Synchronized luxury guest shuttles and ceremonial arrival fleets.</p>
+        </div>
+      </div>
+
+      <div class="group bg-surface-container p-5 rounded-xl border border-outline-variant/30 hover:border-primary-container/60 transition-all duration-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="service-icon-box w-11 h-11 rounded-lg bg-primary-container/15 text-primary-container flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary-container group-hover:scale-110 group-hover:rotate-3 transition-all duration-200">
+            <span class="material-symbols-outlined">verified_user</span>
+          </div>
+          <span class="text-[11px] bg-surface px-2 py-0.5 rounded border border-outline-variant/40 text-primary-container font-label-md">GST Invoicing</span>
+        </div>
+        <div>
+          <h3 class="font-label-lg text-on-surface font-semibold">Corporate Fleet</h3>
+          <p class="text-body-sm text-on-surface-variant mt-1">Priority executive accounts, diplomatic protocol chauffeurs, and consolidated monthly billing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Book Your Ride: 2-Column Desktop Split (Live Map + Booking Form & Fare Estimator) -->
+  <section id="booking-form" class="bg-surface-container p-8 rounded-2xl border border-outline-variant/40 space-y-6 scroll-mt-24">
+    <div class="flex items-end justify-between gap-4 border-b border-outline-variant/25 pb-4">
+      <div>
+        <span class="text-xs uppercase tracking-widest text-primary-container font-label-lg">Instant Reservation</span>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">BOOK YOUR RIDE</h2>
+      </div>
+      <span id="map-eta-badge" class="inline-flex items-center gap-2 bg-inverse-surface text-primary-container px-3.5 py-1.5 rounded-full text-xs font-label-md uppercase tracking-wider border border-primary-container/30 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+        <span>2 Min • 0.6 km</span>
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: Live Interactive Pickup Map -->
+      <div class="lg:col-span-5 space-y-3">
+        <div id="live-pickup-map" class="relative h-80 w-full rounded-xl overflow-hidden border border-outline-variant/40 bg-inverse-surface cursor-crosshair select-none shadow-inner">
+          <svg class="w-full h-full pointer-events-none" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <rect width="360" height="200" fill="#141414"></rect>
+            <path d="M0 148 Q90 128 190 156 T360 144 L360 200 L0 200 Z" fill="#1a1c19"></path>
+            <path d="M240 0 Q270 65 250 130 T290 200 L360 200 L360 0 Z" fill="#121821" fill-opacity="0.75"></path>
+            <g stroke="#2a2722" stroke-width="1">
+              <line x1="0" y1="40" x2="360" y2="40"></line><line x1="0" y1="80" x2="360" y2="80"></line>
+              <line x1="0" y1="120" x2="360" y2="120"></line><line x1="0" y1="160" x2="360" y2="160"></line>
+              <line x1="60" y1="0" x2="60" y2="200"></line><line x1="120" y1="0" x2="120" y2="200"></line>
+              <line x1="180" y1="0" x2="180" y2="200"></line><line x1="240" y1="0" x2="240" y2="200"></line>
+              <line x1="300" y1="0" x2="300" y2="200"></line>
+            </g>
+            <g stroke="#3d3629" stroke-width="2.5" fill="none">
+              <path d="M0 100 Q120 88 180 100 T360 92"></path>
+              <path d="M180 0 Q170 95 190 200"></path>
+              <path d="M40 0 L180 100 L315 185"></path>
+            </g>
+            <circle cx="180" cy="100" r="14" fill="#141414" stroke="#ffcc00" stroke-opacity="0.45" stroke-width="1.5"></circle>
+            <g class="anim-drift">
+              <circle cx="118" cy="92" r="4" fill="#ffcc00" fill-opacity="0.25"></circle>
+              <circle cx="118" cy="92" r="2.2" fill="#ffcc00"></circle>
+              <circle cx="228" cy="72" r="4" fill="#ffcc00" fill-opacity="0.25"></circle>
+              <circle cx="228" cy="72" r="2.2" fill="#ffcc00"></circle>
+            </g>
+            <line id="map-route-line" x1="118" y1="92" x2="180" y2="100" stroke="#ffcc00" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.8"></line>
+          </svg>
+          <div id="map-pickup-pin" class="absolute pointer-events-none transition-all duration-300 ease-out" style="left: 50%; top: 50%; transform: translate(-50%, -100%);">
+            <div class="relative flex flex-col items-center">
+              <span class="px-2 py-0.5 mb-1 rounded bg-primary-container text-on-primary-container text-[9px] font-label-md font-bold uppercase tracking-wider shadow-md whitespace-nowrap">Pickup Pin</span>
+              <span class="material-symbols-outlined text-primary-container text-3xl drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]" style="font-variation-settings: &#39;FILL&#39; 1;">location_on</span>
+              <span class="w-4 h-1.5 rounded-full bg-primary-container/50 animate-ping -mt-1"></span>
+            </div>
+          </div>
+          <div class="absolute top-3 left-3 bg-inverse-surface/85 backdrop-blur-sm border border-outline-variant/30 text-inverse-on-surface px-3 py-1 rounded-full text-[11px] font-label-md flex items-center gap-1.5 pointer-events-none">
+            <span class="material-symbols-outlined text-xs text-primary-container">touch_app</span>
+            <span>Click map to set exact pickup</span>
+          </div>
+          <button id="map-gps-btn" type="button" class="group absolute top-3 right-3 bg-primary-container text-on-primary-container px-3 py-1 rounded-full text-[11px] font-label-md font-semibold flex items-center gap-1 shadow hover:opacity-95">
+            <span class="material-symbols-outlined text-xs group-hover:rotate-45 transition-transform duration-200">my_location</span>
+            <span>Exact GPS</span>
+          </button>
+          <div id="map-coords-bar" class="absolute bottom-3 left-3 right-3 bg-inverse-surface/90 backdrop-blur-sm border border-outline-variant/30 rounded-lg px-3 py-1.5 flex items-center justify-between text-[11px] text-inverse-on-surface pointer-events-none">
+            <span id="map-address-label" class="truncate font-medium text-primary-container">Connaught Place Circle, New Delhi</span>
+            <span id="map-coords-label" class="font-mono text-inverse-on-surface/75 shrink-0 ml-2">28.6315° N, 77.2167° E</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="map-zone-chip bg-surface-container-lowest hover:bg-primary-container hover:text-on-primary-container text-on-surface text-xs font-label-md px-3 py-1.5 rounded-full border border-outline-variant/40 transition-colors" data-x="50" data-y="50" data-lat="28.6315" data-lng="77.2167" data-label="Connaught Place Circle, New Delhi">Connaught Place</button>
+          <button type="button" class="map-zone-chip bg-surface-container-lowest hover:bg-primary-container hover:text-on-primary-container text-on-surface text-xs font-label-md px-3 py-1.5 rounded-full border border-outline-variant/40 transition-colors" data-x="18" data-y="72" data-lat="28.5562" data-lng="77.1000" data-label="Indira Gandhi Intl Airport (T3)">Airport T3</button>
+          <button type="button" class="map-zone-chip bg-surface-container-lowest hover:bg-primary-container hover:text-on-primary-container text-on-surface text-xs font-label-md px-3 py-1.5 rounded-full border border-outline-variant/40 transition-colors" data-x="38" data-y="68" data-lat="28.5965" data-lng="77.1855" data-label="Taj Palace, Chanakyapuri">Chanakyapuri</button>
+          <button type="button" class="map-zone-chip bg-surface-container-lowest hover:bg-primary-container hover:text-on-primary-container text-on-surface text-xs font-label-md px-3 py-1.5 rounded-full border border-outline-variant/40 transition-colors" data-x="78" data-y="38" data-lat="28.6001" data-lng="77.2373" data-label="The Oberoi, Dr. Zakir Hussain Marg">The Oberoi</button>
+        </div>
+      </div>
+
+      <!-- Right: Form Inputs + Live Fare Estimator -->
+      <form class="lg:col-span-7 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label class="block text-label-md text-on-surface-variant">Pickup Location</label>
+            <div class="relative group">
+              <button id="gps-fill-btn" type="button" title="Use current GPS location" class="absolute inset-y-0 left-0 flex items-center pl-3 text-primary-container hover:text-primary-fixed-dim transition-transform duration-200 hover:scale-125 active:scale-95 z-10">
+                <span class="material-symbols-outlined text-base">my_location</span>
+              </button>
+              <input id="pickup-input" class="w-full bg-surface-container-lowest border border-outline-variant/40 rounded-xl py-2.5 pl-10 pr-4 text-on-surface text-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container" placeholder="Enter pickup address or airport" type="text">
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <label class="block text-label-md text-on-surface-variant">Drop-off Destination</label>
+            <div class="relative group">
+              <button id="dest-suggest-btn" type="button" title="Cycle popular luxury destinations" class="absolute inset-y-0 left-0 flex items-center pl-3 text-primary-container hover:text-primary-fixed-dim transition-transform duration-200 hover:scale-125 active:scale-95 z-10">
+                <span class="material-symbols-outlined text-base">location_on</span>
+              </button>
+              <input id="dropoff-input" class="w-full bg-surface-container-lowest border border-outline-variant/40 rounded-xl py-2.5 pl-10 pr-4 text-on-surface text-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container" placeholder="Enter destination or hotel" type="text">
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="space-y-1.5">
+            <label class="block text-label-md text-on-surface-variant">Date</label>
+            <div class="relative group">
+              <button id="date-icon-btn" type="button" title="Choose pickup date" class="absolute inset-y-0 left-0 flex items-center pl-3 text-primary-container hover:text-primary-fixed-dim transition-transform duration-200 hover:scale-125 active:scale-95 z-10">
+                <span class="material-symbols-outlined text-base">calendar_today</span>
+              </button>
+              <input id="pickup-date-input" class="w-full bg-surface-container-lowest border border-outline-variant/40 rounded-xl py-2.5 pl-10 pr-3 text-on-surface text-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="date">
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <label class="block text-label-md text-on-surface-variant">Time</label>
+            <div class="relative group">
+              <button id="time-icon-btn" type="button" title="Choose pickup time" class="absolute inset-y-0 left-0 flex items-center pl-3 text-primary-container hover:text-primary-fixed-dim transition-transform duration-200 hover:scale-125 active:scale-95 z-10">
+                <span class="material-symbols-outlined text-base">schedule</span>
+              </button>
+              <input id="pickup-time-input" class="w-full bg-surface-container-lowest border border-outline-variant/40 rounded-xl py-2.5 pl-10 pr-3 text-on-surface text-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container" type="time">
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <label class="block text-label-md text-on-surface-variant">Vehicle Class</label>
+            <div class="relative group">
+              <button id="vehicle-icon-btn" type="button" title="Cycle vehicle class" class="absolute inset-y-0 left-0 flex items-center pl-3 text-primary-container hover:text-primary-fixed-dim transition-transform duration-200 hover:scale-125 active:scale-95 z-10">
+                <span class="material-symbols-outlined text-base">directions_car</span>
+              </button>
+              <select class="w-full bg-surface-container-lowest border border-outline-variant/40 rounded-xl py-2.5 pl-10 pr-4 text-on-surface text-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+                <option>SUV (Fortuner)</option>
+                <option>Sedan (Camry)</option>
+                <option>Tempo Traveller</option>
+                <option>Luxury (Mercedes S-Class)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Fare & Distance Estimator -->
+        <div id="fare-estimator-card" class="bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-4 space-y-3 shadow-sm transition-all duration-200">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-[11px] uppercase tracking-widest text-primary-container font-label-md block">Live Fare &amp; Distance Estimate</span>
+              <p id="est-route-summary" class="text-xs text-on-surface-variant truncate">Connaught Place → Select destination for exact fare</p>
+            </div>
+            <span id="est-rate-pill" class="shrink-0 text-xs font-label-md font-semibold bg-primary-container/25 text-primary-container px-2.5 py-0.5 rounded-full border border-primary-container/40">₹25 / km</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3 pt-2.5 border-t border-outline-variant/20 text-center">
+            <div class="bg-surface-container-low rounded-lg py-2 px-2">
+              <span class="text-[10px] uppercase tracking-wider text-on-surface-variant block font-label-md">Distance</span>
+              <span id="est-distance" class="font-headline-md text-lg text-on-surface">12.4 km</span>
+            </div>
+            <div class="bg-surface-container-low rounded-lg py-2 px-2">
+              <span class="text-[10px] uppercase tracking-wider text-on-surface-variant block font-label-md">Est. Time</span>
+              <span id="est-duration" class="font-headline-md text-lg text-on-surface">~26 min</span>
+            </div>
+            <div class="bg-primary-container/20 rounded-lg py-2 px-2 border border-primary-container/40">
+              <span class="text-[10px] uppercase tracking-wider text-primary-container block font-label-md">Est. Fare</span>
+              <span id="est-fare" class="font-headline-md text-lg text-primary-container font-bold">₹510</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="confirm-booking-btn" class="btn-sheen w-full bg-primary-container text-on-primary-container font-label-lg py-3.5 rounded-xl font-semibold tracking-wide shadow-md hover:opacity-95 transition-all duration-200" type="button">
+          Confirm Booking &amp; Dispatch Chauffeur
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="pt-8 pb-6 border-t border-outline-variant/25 flex flex-col sm:flex-row justify-between items-center gap-4 text-on-surface-variant text-body-sm">
+    <p>© 2025 ASN Cabs. All rights reserved. Supreme Luxury Transport.</p>
+    <div class="flex items-center space-x-6">
+      <a class="hover:text-primary-container transition-colors" href="#">Privacy Policy</a>
+      <a class="hover:text-primary-container transition-colors" href="#">Terms of Service</a>
+      <a class="hover:text-primary-container transition-colors" href="#">Support</a>
+    </div>
+  </footer>
+</main>
+
+<!-- Live Ride Summary & Chauffeur Dispatch Modal -->
+<div id="ride-summary-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-space-md bg-black/75 backdrop-blur-sm">
+  <div class="w-full max-w-md bg-surface-bright border border-outline-variant/50 rounded-2xl shadow-2xl overflow-hidden">
+    <div class="bg-inverse-surface text-inverse-on-surface px-5 py-4 flex items-center justify-between border-b border-outline-variant/30">
+      <div class="flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-primary-container text-2xl">verified</span>
+        <div>
+          <p class="text-[10px] uppercase tracking-widest text-primary-container font-label-md">Dispatch Confirmed</p>
+          <h3 class="font-headline-md text-lg leading-tight">ASN Cabs Ride Summary</h3>
+        </div>
+      </div>
+      <button id="close-summary-modal" type="button" aria-label="Close summary" class="w-8 h-8 rounded-full bg-inverse-on-surface/10 flex items-center justify-center hover:bg-inverse-on-surface/20 transition-colors">
+        <span class="material-symbols-outlined text-sm">close</span>
+      </button>
+    </div>
+
+    <div class="p-5 space-y-4">
+      <div class="flex items-center justify-between text-xs bg-surface-container-low px-3.5 py-2.5 rounded-xl border border-outline-variant/30">
+        <span class="text-on-surface-variant font-label-md">Booking Ref</span>
+        <span id="modal-booking-ref" class="font-mono font-bold text-primary-container">#ASN-8492</span>
+      </div>
+
+      <div class="space-y-2 bg-surface-container-lowest p-3.5 rounded-xl border border-outline-variant/30">
+        <div class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-primary-container text-base mt-0.5">my_location</span>
+          <div class="min-w-0">
+            <span class="text-[10px] uppercase tracking-wider text-on-surface-variant block">Pickup</span>
+            <p id="modal-pickup" class="text-xs font-medium text-on-surface truncate">Connaught Place</p>
+          </div>
+        </div>
+        <div class="border-l border-dashed border-outline-variant/60 h-3 ml-2"></div>
+        <div class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-secondary text-base mt-0.5">location_on</span>
+          <div class="min-w-0">
+            <span class="text-[10px] uppercase tracking-wider text-on-surface-variant block">Destination</span>
+            <p id="modal-dropoff" class="text-xs font-medium text-on-surface truncate">Indira Gandhi Intl Airport (T3)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <div class="bg-surface-container-low p-3 rounded-xl border border-outline-variant/30">
+          <span class="text-[10px] uppercase tracking-wider text-on-surface-variant block">Vehicle Class</span>
+          <span id="modal-vehicle" class="font-semibold text-on-surface">SUV (Fortuner)</span>
+        </div>
+        <div class="bg-surface-container-low p-3 rounded-xl border border-outline-variant/30">
+          <span class="text-[10px] uppercase tracking-wider text-on-surface-variant block">Schedule</span>
+          <span id="modal-schedule" class="font-semibold text-on-surface">Today • Now</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 text-center bg-surface-container-lowest p-3 rounded-xl border border-outline-variant/30">
+        <div>
+          <span class="text-[10px] uppercase text-on-surface-variant block">Distance</span>
+          <span id="modal-distance" class="font-headline-md text-sm text-on-surface">12.4 km</span>
+        </div>
+        <div>
+          <span class="text-[10px] uppercase text-on-surface-variant block">Est. Time</span>
+          <span id="modal-duration" class="font-headline-md text-sm text-on-surface">~26 min</span>
+        </div>
+        <div class="bg-primary-container/25 rounded-lg py-0.5 border border-primary-container/50">
+          <span class="text-[10px] uppercase text-primary-container block font-semibold">Est. Fare</span>
+          <span id="modal-fare" class="font-headline-md text-sm text-primary-container font-bold">₹510</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between bg-inverse-surface/60 border border-primary-container/25 rounded-xl px-3.5 py-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs">VR</div>
+          <div>
+            <p class="text-xs font-semibold text-on-surface">Vikram Rathore • 4.98 ★</p>
+            <p class="text-[10px] text-on-surface-variant">Chauffeur en route • DL 1C AB 4499</p>
+          </div>
+        </div>
+        <span class="text-[10px] font-semibold text-primary-container bg-primary-container/20 px-2 py-0.5 rounded-full">2 min</span>
+      </div>
+
+      <button id="modal-done-btn" type="button" class="w-full bg-primary-container text-on-primary-container font-label-lg py-2.5 rounded-xl font-semibold shadow-sm hover:opacity-90 transition-all">
+        Track Chauffeur on Live Map
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('button').forEach(btn => {
+    btn.classList.add('active:scale-95', 'transition-all', 'duration-200');
+  });
+
+  // Notifications & VIP Profile Popovers
+  const notifBtn = document.getElementById('notif-toggle-btn');
+  const notifPopover = document.getElementById('notif-popover');
+  const notifClose = document.getElementById('notif-close-btn');
+  const profileBtn = document.getElementById('profile-toggle-btn');
+  const profilePopover = document.getElementById('profile-popover');
+  const profileClose = document.getElementById('profile-close-btn');
+
+  notifBtn?.addEventListener('click', () => {
+    notifPopover?.classList.toggle('hidden');
+    profilePopover?.classList.add('hidden');
+  });
+  notifClose?.addEventListener('click', () => notifPopover?.classList.add('hidden'));
+  profileBtn?.addEventListener('click', () => {
+    profilePopover?.classList.toggle('hidden');
+    notifPopover?.classList.add('hidden');
+  });
+  profileClose?.addEventListener('click', () => profilePopover?.classList.add('hidden'));
+  document.querySelectorAll('.drawer-link').forEach(link => {
+    link.addEventListener('click', () => profilePopover?.classList.add('hidden'));
+  });
+
+  const bookingSection = document.getElementById('booking-form');
+  const vehicleSelect = bookingSection?.querySelector('select');
+  const dropoffInput = document.getElementById('dropoff-input');
+
+  function pulseBookingForm() {
+    bookingSection?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    bookingSection?.classList.add('ring-2', 'ring-primary-container');
+    setTimeout(() => bookingSection?.classList.remove('ring-2', 'ring-primary-container'), 1000);
+  }
+
+  // Interactive Fleet selection + sync with Vehicle Class dropdown
+  const fleetCards = document.querySelectorAll('#fleet-section .rounded-xl');
+  const fleetButtons = document.querySelectorAll('#fleet-section button');
+
+  function highlightFleetCard(vehicleName) {
+    fleetCards.forEach(card => {
+      const title = card.querySelector('h3')?.textContent?.trim();
+      const btn = card.querySelector('button');
+      if (title && vehicleName.toLowerCase().includes(title.toLowerCase())) {
+        card.classList.add('ring-2', 'ring-primary-container');
+        if (btn) btn.textContent = 'Selected ✓';
+      } else {
+        card.classList.remove('ring-2', 'ring-primary-container');
+        if (btn) btn.textContent = 'Select';
+      }
+    });
+  }
+
+  fleetButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.rounded-xl');
+      const title = card?.querySelector('h3')?.textContent?.trim();
+      if (vehicleSelect && title) {
+        for (const opt of vehicleSelect.options) {
+          if (opt.text.toLowerCase().includes(title.toLowerCase())) {
+            vehicleSelect.value = opt.value;
+            break;
+          }
+        }
+        highlightFleetCard(title);
+      }
+      pulseBookingForm();
+    });
+  });
+
+  vehicleSelect?.addEventListener('change', (e) => {
+    highlightFleetCard(e.target.value);
+  });
+
+  // Interactive Signature Tours selection
+  const tourButtons = document.querySelectorAll('#tours-section button');
+  tourButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.rounded-xl');
+      const tourTitle = card?.querySelector('h3')?.textContent?.trim();
+      document.querySelectorAll('#tours-section .rounded-xl').forEach(c => {
+        c.classList.remove('ring-2', 'ring-primary-container');
+        const b = c.querySelector('button');
+        if (b) b.textContent = 'Book Tour';
+      });
+      card?.classList.add('ring-2', 'ring-primary-container');
+      btn.textContent = 'Selected ✓';
+      if (dropoffInput && tourTitle) {
+        dropoffInput.value = tourTitle + ' Tour';
+      }
+      pulseBookingForm();
+    });
+  });
+
+  // Interactive What We Do service options & icon boxes
+  const serviceCards = document.querySelectorAll('#services-section .rounded-xl');
+  serviceCards.forEach(card => {
+    card.classList.add('cursor-pointer');
+    card.addEventListener('click', () => {
+      serviceCards.forEach(c => {
+        c.classList.remove('ring-2', 'ring-primary-container', 'bg-surface-container-high');
+        c.querySelector('.service-icon-box')?.classList.remove('bg-primary-container', 'text-on-primary-container', 'scale-105');
+      });
+      card.classList.add('ring-2', 'ring-primary-container', 'bg-surface-container-high');
+      card.querySelector('.service-icon-box')?.classList.add('bg-primary-container', 'text-on-primary-container', 'scale-105');
+    });
+  });
+
+  // Interactive About ASN Cabs pillar buttons
+  const pillarBtns = document.querySelectorAll('.about-pillar-btn');
+  pillarBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      pillarBtns.forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-primary-container');
+        b.classList.add('bg-inverse-on-surface/10');
+        b.querySelector('.material-symbols-outlined')?.classList.remove('text-on-primary-container');
+        b.querySelector('.material-symbols-outlined')?.classList.add('text-primary-container');
+      });
+      btn.classList.remove('bg-inverse-on-surface/10');
+      btn.classList.add('bg-primary-container', 'text-on-primary-container', 'border-primary-container');
+      btn.querySelector('.material-symbols-outlined')?.classList.remove('text-primary-container');
+      btn.querySelector('.material-symbols-outlined')?.classList.add('text-on-primary-container');
+    });
+  });
+
+  // Interactive Live Pickup Map, GPS & Exact Location Sync
+  const pickupInput = document.getElementById('pickup-input');
+  const gpsFillBtn = document.getElementById('gps-fill-btn');
+  const liveMap = document.getElementById('live-pickup-map');
+  const mapPin = document.getElementById('map-pickup-pin');
+  const mapRouteLine = document.getElementById('map-route-line');
+  const mapAddressLabel = document.getElementById('map-address-label');
+  const mapCoordsLabel = document.getElementById('map-coords-label');
+  const mapEtaBadge = document.getElementById('map-eta-badge');
+  const mapGpsBtn = document.getElementById('map-gps-btn');
+
+  let currentPickupCoords = { lat: 28.6315, lng: 77.2167 };
+  let currentPickupLabel = 'Connaught Place';
+
+  function setMapPickup(xPct, yPct, lat, lng, label) {
+    currentPickupCoords = { lat, lng };
+    currentPickupLabel = label.replace(/^Pinned:\s*/, '');
+    const clampedX = Math.max(8, Math.min(92, xPct));
+    const clampedY = Math.max(18, Math.min(82, yPct));
+    if (mapPin) {
+      mapPin.style.left = `${clampedX}%`;
+      mapPin.style.top = `${clampedY}%`;
+      mapPin.classList.remove('pin-drop');
+      void mapPin.offsetWidth;
+      mapPin.classList.add('pin-drop');
+    }
+    const svgX = (clampedX / 100) * 360;
+    const svgY = (clampedY / 100) * 200;
+    if (mapRouteLine) {
+      mapRouteLine.setAttribute('x2', svgX.toFixed(1));
+      mapRouteLine.setAttribute('y2', svgY.toFixed(1));
+    }
+    const distKm = Math.max(0.3, Math.hypot(svgX - 118, svgY - 92) / 95).toFixed(1);
+    const etaMin = Math.max(1, Math.round(parseFloat(distKm) * 3.2));
+    if (mapEtaBadge) {
+      const span = mapEtaBadge.querySelector('span:last-child');
+      if (span) span.textContent = `${etaMin} Min • ${distKm} km`;
+    }
+    const coordsStr = `${lat.toFixed(4)}° N, ${lng.toFixed(4)}° E`;
+    if (mapAddressLabel) mapAddressLabel.textContent = label;
+    if (mapCoordsLabel) mapCoordsLabel.textContent = coordsStr;
+    if (pickupInput) {
+      pickupInput.value = `${label} (${coordsStr})`;
+    }
+    if (typeof updateFareEstimate === 'function') updateFareEstimate();
+  }
+
+  liveMap?.addEventListener('click', (e) => {
+    if (e.target.closest('#map-gps-btn')) return;
+    const rect = liveMap.getBoundingClientRect();
+    const xPct = ((e.clientX - rect.left) / rect.width) * 100;
+    const yPct = ((e.clientY - rect.top) / rect.height) * 100;
+    const lat = 28.6315 + (50 - yPct) * 0.0016;
+    const lng = 77.2167 + (xPct - 50) * 0.0018;
+    const zones = ['Janpath Executive Zone', 'Diplomatic Enclave', 'Barakhamba Avenue', 'Lutyens Central'];
+    const zone = zones[Math.floor((xPct + yPct) / 45) % zones.length];
+    setMapPickup(xPct, yPct, lat, lng, `Pinned: ${zone}`);
+  });
+
+  document.querySelectorAll('.map-zone-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const x = parseFloat(chip.dataset.x || '50');
+      const y = parseFloat(chip.dataset.y || '50');
+      const lat = parseFloat(chip.dataset.lat || '28.6315');
+      const lng = parseFloat(chip.dataset.lng || '77.2167');
+      const label = chip.dataset.label || chip.textContent.trim();
+      setMapPickup(x, y, lat, lng, label);
+    });
+  });
+
+  function triggerExactGps(e) {
+    e?.stopPropagation();
+    const applyGps = (lat, lng, label) => {
+      setMapPickup(52, 48, lat, lng, label);
+      pickupInput?.focus();
+    };
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => applyGps(pos.coords.latitude, pos.coords.longitude, 'Exact GPS Location'),
+        () => applyGps(28.6328, 77.2197, 'Current GPS Location')
+      );
+    } else {
+      applyGps(28.6328, 77.2197, 'Current GPS Location');
+    }
+    gpsFillBtn?.classList.add('scale-125', 'text-primary-fixed-dim');
+    setTimeout(() => gpsFillBtn?.classList.remove('scale-125', 'text-primary-fixed-dim'), 500);
+  }
+
+  gpsFillBtn?.addEventListener('click', triggerExactGps);
+  mapGpsBtn?.addEventListener('click', triggerExactGps);
+
+  const destSuggestBtn = document.getElementById('dest-suggest-btn');
+  const luxuryDests = ['Indira Gandhi Intl Airport (T3)', 'The Oberoi, New Delhi', 'Taj Palace, Diplomatic Enclave'];
+  let destIdx = 0;
+  destSuggestBtn?.addEventListener('click', () => {
+    if (dropoffInput) {
+      dropoffInput.value = luxuryDests[destIdx % luxuryDests.length];
+      destIdx++;
+      dropoffInput.focus();
+    }
+  });
+
+  // Interactive Date, Time & Vehicle Class Icons
+  const dateIconBtn = document.getElementById('date-icon-btn');
+  const dateInput = document.getElementById('pickup-date-input');
+  dateIconBtn?.addEventListener('click', () => {
+    if (dateInput) {
+      if (typeof dateInput.showPicker === 'function') {
+        try { dateInput.showPicker(); } catch { dateInput.focus(); }
+      } else {
+        dateInput.focus();
+      }
+    }
+  });
+
+  const timeIconBtn = document.getElementById('time-icon-btn');
+  const timeInput = document.getElementById('pickup-time-input');
+  timeIconBtn?.addEventListener('click', () => {
+    if (timeInput) {
+      if (typeof timeInput.showPicker === 'function') {
+        try { timeInput.showPicker(); } catch { timeInput.focus(); }
+      } else {
+        timeInput.focus();
+      }
+    }
+  });
+
+  const vehicleIconBtn = document.getElementById('vehicle-icon-btn');
+  vehicleIconBtn?.addEventListener('click', () => {
+    if (vehicleSelect) {
+      vehicleSelect.selectedIndex = (vehicleSelect.selectedIndex + 1) % vehicleSelect.options.length;
+      highlightFleetCard(vehicleSelect.value);
+      updateFareEstimate();
+      vehicleSelect.focus();
+    }
+  });
+
+  // Live Fare & Distance Estimator Logic
+  const estRouteSummary = document.getElementById('est-route-summary');
+  const estRatePill = document.getElementById('est-rate-pill');
+  const estDistance = document.getElementById('est-distance');
+  const estDuration = document.getElementById('est-duration');
+  const estFare = document.getElementById('est-fare');
+
+  const knownDestCoords = {
+    'indira gandhi intl airport (t3)': { lat: 28.5562, lng: 77.1000 },
+    'the oberoi, new delhi': { lat: 28.6001, lng: 77.2373 },
+    'taj palace, diplomatic enclave': { lat: 28.5965, lng: 77.1855 }
+  };
+  const tourPackages = {
+    'golden triangle tour': { dist: '720 km', time: '3D / 2N', fare: 24999 },
+    'himalayan escape tour': { dist: '980 km', time: '5D / 4N', fare: 42500 },
+    'royal rajasthan tour': { dist: '850 km', time: '4D / 3N', fare: 35000 },
+    'kerala backwaters tour': { dist: '420 km', time: '4D / 3N', fare: 29999 }
+  };
+
+  function getVehiclePricing(vehicleName) {
+    const v = (vehicleName || '').toLowerCase();
+    if (v.includes('luxury')) return { rate: 65, base: 650 };
+    if (v.includes('tempo')) return { rate: 38, base: 400 };
+    if (v.includes('sedan')) return { rate: 18, base: 150 };
+    return { rate: 25, base: 200 };
+  }
+
+  function haversineKm(lat1, lng1, lat2, lng2) {
+    const toRad = d => (d * Math.PI) / 180;
+    const R = 6371;
+    const dLat = toRad(lat2 - lat1);
+    const dLng = toRad(lng2 - lng1);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function updateFareEstimate() {
+    const pricing = getVehiclePricing(vehicleSelect?.value);
+    if (estRatePill) estRatePill.textContent = `₹${pricing.rate} / km`;
+
+    const rawDest = (dropoffInput?.value || '').trim();
+    const destKey = rawDest.toLowerCase();
+    const pickupShort = (pickupInput?.value?.split('(')[0]?.trim()) || currentPickupLabel || 'Connaught Place';
+
+    if (tourPackages[destKey]) {
+      const pkg = tourPackages[destKey];
+      if (estRouteSummary) estRouteSummary.textContent = `${pickupShort} → ${rawDest}`;
+      if (estDistance) estDistance.textContent = pkg.dist;
+      if (estDuration) estDuration.textContent = pkg.time;
+      if (estFare) estFare.textContent = `₹${pkg.fare.toLocaleString('en-IN')}`;
+      return;
+    }
+
+    let distKm = 12.4;
+    if (knownDestCoords[destKey]) {
+      const target = knownDestCoords[destKey];
+      distKm = Math.max(2.2, haversineKm(currentPickupCoords.lat, currentPickupCoords.lng, target.lat, target.lng) * 1.28);
+    } else if (rawDest.length > 0) {
+      let hash = 0;
+      for (let i = 0; i < rawDest.length; i++) hash = (hash * 31 + rawDest.charCodeAt(i)) % 180;
+      const pinOffset = Math.abs(currentPickupCoords.lat - 28.6315) * 80 + Math.abs(currentPickupCoords.lng - 77.2167) * 80;
+      distKm = 6.5 + (hash / 12) + pinOffset;
+    }
+
+    const estMins = Math.max(10, Math.round(distKm * 2.1));
+    const totalFare = Math.round((pricing.base + distKm * pricing.rate) / 10) * 10;
+
+    if (estRouteSummary) {
+      estRouteSummary.textContent = rawDest
+        ? `${pickupShort} → ${rawDest}`
+        : `${pickupShort} → Select destination for exact fare`;
+    }
+    if (estDistance) estDistance.textContent = `${distKm.toFixed(1)} km`;
+    if (estDuration) estDuration.textContent = `~${estMins} min`;
+    if (estFare) estFare.textContent = `₹${totalFare.toLocaleString('en-IN')}`;
+  }
+
+  dropoffInput?.addEventListener('input', updateFareEstimate);
+  dropoffInput?.addEventListener('change', updateFareEstimate);
+  pickupInput?.addEventListener('input', updateFareEstimate);
+  vehicleSelect?.addEventListener('change', updateFareEstimate);
+  destSuggestBtn?.addEventListener('click', updateFareEstimate);
+  fleetButtons.forEach(btn => btn.addEventListener('click', updateFareEstimate));
+  tourButtons.forEach(btn => btn.addEventListener('click', updateFareEstimate));
+  updateFareEstimate();
+
+  // Spring pop micro-animation on every interactive icon click
+  document.querySelectorAll('button, a, .service-icon-box, #services-section .rounded-xl').forEach(el => {
+    el.addEventListener('click', () => {
+      const icon = el.querySelector('.material-symbols-outlined');
+      if (icon) {
+        icon.classList.remove('icon-pop');
+        void icon.offsetWidth;
+        icon.classList.add('icon-pop');
+      }
+    });
+  });
+
+  // Booking Form Submit Confirmation & Live Ride Summary Modal
+  const submitBtn = document.getElementById('confirm-booking-btn');
+  const summaryModal = document.getElementById('ride-summary-modal');
+  const closeSummaryModal = document.getElementById('close-summary-modal');
+  const modalDoneBtn = document.getElementById('modal-done-btn');
+
+  function closeModal() {
+    summaryModal?.classList.add('hidden');
+  }
+  closeSummaryModal?.addEventListener('click', closeModal);
+  modalDoneBtn?.addEventListener('click', () => {
+    closeModal();
+    document.getElementById('live-pickup-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  summaryModal?.addEventListener('click', (e) => {
+    if (e.target === summaryModal) closeModal();
+  });
+
+  if (submitBtn) {
+    submitBtn.addEventListener('click', () => {
+      const chosenVehicle = vehicleSelect?.value || 'SUV (Fortuner)';
+      const fareText = estFare?.textContent || '₹510';
+      const distText = estDistance?.textContent || '12.4 km';
+      const durText = estDuration?.textContent || '~26 min';
+      const pickupText = (pickupInput?.value || currentPickupLabel || 'Connaught Place').trim();
+      const dropoffText = (dropoffInput?.value || 'Indira Gandhi Intl Airport (T3)').trim();
+      const dateVal = dateInput?.value || 'Today';
+      const timeVal = timeInput?.value || 'Now';
+
+      const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setEl('modal-booking-ref', `#ASN-${Math.floor(1000 + Math.random() * 9000)}`);
+      setEl('modal-pickup', pickupText);
+      setEl('modal-dropoff', dropoffText);
+      setEl('modal-vehicle', chosenVehicle);
+      setEl('modal-schedule', `${dateVal} • ${timeVal}`);
+      setEl('modal-distance', distText);
+      setEl('modal-duration', durText);
+      setEl('modal-fare', fareText);
+
+      summaryModal?.classList.remove('hidden');
+
+      const original = 'Confirm Booking & Dispatch Chauffeur';
+      submitBtn.textContent = `Confirmed: ${chosenVehicle} • ${fareText} ✓`;
+      submitBtn.classList.add('scale-[0.99]');
+      setTimeout(() => {
+        submitBtn.textContent = original;
+        submitBtn.classList.remove('scale-[0.99]');
+      }, 2600);
+    });
+  }
+
+  // Live Drive Speed Toggle (Cruise vs Express)
+  const heroStage = document.getElementById('hero-stage');
+  const speedBtn = document.getElementById('speed-toggle-btn');
+  const speedLabel = document.getElementById('speed-label');
+  let expressMode = false;
+  function toggleDriveSpeed(e) {
+    e?.stopPropagation();
+    expressMode = !expressMode;
+    document.documentElement.style.setProperty('--drive-speed', expressMode ? '2.4' : '1');
+    if (speedLabel) speedLabel.textContent = expressMode ? 'Express' : 'Cruise';
+    speedBtn?.classList.toggle('bg-primary-container', expressMode);
+    speedBtn?.classList.toggle('text-on-primary-container', expressMode);
+  }
+  speedBtn?.addEventListener('click', toggleDriveSpeed);
+  heroStage?.addEventListener('click', toggleDriveSpeed);
+
+  // Interactive 3D Pointer Tilt & Dynamic Specular Spotlight on Hero Stage
+  const heroSpotlight = document.getElementById('hero-spotlight');
+  heroStage?.addEventListener('pointermove', (e) => {
+    const rect = heroStage.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const rx = (0.5 - y) * 7;
+    const ry = (x - 0.5) * 9;
+    heroStage.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(1.01)`;
+    if (heroSpotlight) {
+      heroSpotlight.style.opacity = '1';
+      heroSpotlight.style.background = `radial-gradient(280px circle at ${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%, rgba(255,204,0,0.22), transparent 70%)`;
+    }
+  });
+  heroStage?.addEventListener('pointerleave', () => {
+    heroStage.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
+    if (heroSpotlight) heroSpotlight.style.opacity = '0';
+  });
+
+  // Scroll-Linked Subtle Parallax on Hero SVG
+  const heroSvg = heroStage?.querySelector('svg');
+  window.addEventListener('scroll', () => {
+    if (!heroSvg) return;
+    const y = Math.min(window.scrollY, 320);
+    heroSvg.style.transform = `translateY(${(y * 0.06).toFixed(1)}px) scale(${(1 + y * 0.00025).toFixed(4)})`;
+  }, { passive: true });
+
+  // Interactive 3D Tilt & Specular Hover Lighting on Fleet & Signature Tour Cards
+  document.querySelectorAll('#tours-section .rounded-xl, #fleet-section .rounded-xl').forEach(card => {
+    card.classList.add('tilt-card');
+    const spot = document.createElement('div');
+    spot.className = 'card-spotlight';
+    card.appendChild(spot);
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      const rx = (0.5 - y) * 5.5;
+      const ry = (x - 0.5) * 6.5;
+      card.style.transform = `perspective(800px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+      spot.style.opacity = '1';
+      spot.style.background = `radial-gradient(210px circle at ${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%, rgba(255,204,0,0.18), transparent 72%)`;
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+      spot.style.opacity = '0';
+    });
+  });
+</script>
+
+
+</body></html>
